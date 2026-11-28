@@ -22,6 +22,49 @@ pnpm preview    # Serve dist/ on localhost:5173
 
 The build can be hosted on any static web server. All assets and scripts are local; no external fonts, CDNs, analytics, or API keys are used. Keep `pnpm-lock.yaml` in version control.
 
+## Deploy to Cloudflare Pages with GitHub Actions
+
+The workflow in `.github/workflows/deploy.yml` installs the pnpm version from `package.json`, runs the tests, builds the site, and verifies that all biscuit pictures are in `dist/` before deployment. It uses Node.js 24.
+
+- Pull requests targeting `main`: test and build only, without Cloudflare credentials.
+- Pushes to `main`: test, build and deploy `dist/` to production.
+- **Actions → Test and deploy to Cloudflare Pages → Run workflow**: run manually. Select `main` to deploy; other branches only run checks.
+
+### One-time Cloudflare setup
+
+Create a **Cloudflare Pages Direct Upload project**, for example `mad-biscuit`, with **`main` as its production branch**. This is a Pages project, not a Worker. If you use the CLI, run:
+
+```sh
+pnpm dlx wrangler@4 login
+pnpm dlx wrangler@4 pages project create mad-biscuit --production-branch main
+```
+
+Create a Cloudflare API token with **Account → Cloudflare Pages → Edit** permission, scoped to the account containing your Pages project. Copy that account's account ID as well.
+
+### One-time GitHub setup
+
+Push this repository to GitHub. In **Settings → Secrets and variables → Actions**, add these repository settings:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| Secret | `CLOUDFLARE_API_TOKEN` | The Cloudflare API token with Pages Edit permission |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID containing the Pages project |
+| Variable | `CLOUDFLARE_PAGES_PROJECT_NAME` | The exact Pages project name, for example `mad-biscuit` |
+
+The account ID must be the **account ID**, not a zone ID. Keep the token in GitHub secrets; no credential files need to be committed. The workflow reports which setting is missing without printing its value.
+
+Once the project and settings exist, commit and push this workflow to `main`, or run it manually from the Actions tab. The deployment URL is printed in the deploy step's log. The workflow deploys the build output only, including all 87 web images; `source-images/` and the sibling `biscuits/` folder are not uploaded. Keep `dist/` gitignored: Actions rebuilds it for every run.
+
+If your Pages project already uses Cloudflare's Git integration, disable its automatic deployments before using this workflow so a push does not trigger two deployment pipelines.
+
+To run the same deployment-file check locally after building:
+
+```sh
+node scripts/check-dist.mjs
+```
+
+References: [Cloudflare Pages with continuous integration](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/), [Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+
 ## Playing
 
 - Choose 6, 7, 8, or 9 pairs on the welcome screen.

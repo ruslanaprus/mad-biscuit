@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#282a36">
+  <meta name="description" content="Know your Hobnob from your ginger nut? Match the names to the biscuits in Mad Biscuit, a delightfully British matching game.">
+  <title>Mad Biscuit — a biscuit matching game</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <header class="topbar">
+    <button class="brand" id="home" aria-label="Mad Biscuit home"><img src="./assets/favicon.svg" width="32" height="32" alt=""><span>mad<span class="brand-accent">biscuit</span><span class="brand-suffix">.club</span></span></button>
+    <span class="header-note">a very British identity crisis.</span>
+    <button id="how-to" class="quiet-button">How to play <span aria-hidden="true">?</span></button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="welcome" class="welcome" aria-labelledby="game-title">
+      <div class="welcome-top"><span class="eyebrow">THE GREAT BRITISH BISCUIT MIX-UP</span><span class="edition">fresh from the tin</span></div>
+      <div class="welcome-body">
+        <div class="welcome-copy">
+          <h1 id="game-title" class="wordmark" aria-label="Mad Biscuit"><span class="word-mad" aria-hidden="true"><i>M</i><i>A</i><i>D</i><b>!</b></span><span class="word-biscuit" aria-hidden="true">BISCUIT</span></h1>
+          <p class="tagline">Find your biscuit bestie.<br>One happy match at a time.</p>
+          <p class="intro">Pick a name. Pick its biscuit.<br>Keep matching to build your streak.</p>
+          <div class="setup"><span id="pairs-label" class="field-label">Pairs in your tin</span><div class="row-options" role="group" aria-labelledby="pairs-label"><button data-count="6" aria-pressed="true">6</button><button data-count="7" aria-pressed="false">7</button><button data-count="8" aria-pressed="false">8</button><button data-count="9" aria-pressed="false">9</button></div></div>
+          <button class="primary start-button" id="start">Let’s play <span class="button-spark" aria-hidden="true">✦</span></button>
+          <p class="start-note">No timer. Just you versus the biscuit tin.</p>
+        </div>
+        <div class="mascot-scene" aria-hidden="true"><span class="mascot-caption">OH, CRUMBS. HELLO!</span><img src="./assets/mascot.svg" alt="" width="340" height="310"><span class="mascot-stamp">100%<br><b>GOOD VIBES</b></span><div class="crumb crumb-one"></div><div class="crumb crumb-two"></div></div>
+      </div>
+      <div class="welcome-bottom"><span><span class="tiny-star" aria-hidden="true">✳</span> <b id="tin-size">87</b> biscuits in the tin</span><span>One very crumbly challenge.</span></div>
+    </section>
+
+    <section id="play" class="play" aria-labelledby="play-title" hidden>
+      <aside class="game-sidebar" aria-label="Game information and controls">
+        <div class="sidebar-brand"><button class="brand" id="game-home" aria-label="Mad Biscuit home"><img src="./assets/favicon.svg" width="32" height="32" alt=""><span>mad<span class="brand-accent">biscuit</span></span></button><p>a very British identity crisis.</p></div>
+        <div class="game-heading"><div><p class="eyebrow">THE TIN IS OPEN</p><h1 id="play-title">Make a little biscuit sense.</h1></div></div>
+        <div class="scoreboard" aria-label="Game statistics"><div class="stat"><span class="stat-label">Correct matches</span><output id="score">0</output></div><div class="stat streak-stat"><span class="stat-label"><span aria-hidden="true">✦</span> Current streak</span><output id="streak">0</output></div><div class="stat"><span class="stat-label">Best streak</span><output id="best">0</output></div></div>
+        <div class="board-top"><span id="round-label">TIN 1</span><span id="progress-label">0 / 6 matched</span><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div></div>
+        <div class="board-bottom"><p id="feedback" role="status" aria-live="polite" aria-atomic="true">Pick a name and its biscuit. Either side first.</p><button id="next-round" class="primary" aria-label="Open the next tin" hidden>Next tin <span aria-hidden="true">✦</span></button></div>
+        <div class="sidebar-actions"><button id="game-help" class="quiet-button">How to play <span aria-hidden="true">?</span></button><button class="quiet-button game-reset" id="restart">Start over</button></div>
+        <div class="game-foot"><span id="round-hint">A wrong match resets your streak. Take your time.</span><span>Made for biscuit people.</span></div>
+      </aside>
+      <div class="board-panel">
+        <div id="board" class="board">
+          <div class="match-group name-group" role="group" aria-labelledby="names-heading"><h2 id="names-heading">THE NAMES</h2><div id="name-row" class="card-row"></div></div>
+          <div class="match-group picture-group" role="group" aria-labelledby="pictures-heading"><h2 id="pictures-heading">THE BISCUITS</h2><div id="picture-row" class="card-row"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>SMALL BISCUITS. BIG FEELINGS.</span><span>Best enjoyed with a cuppa <span aria-hidden="true">☕</span></span></footer>
+  <dialog id="help-dialog" aria-labelledby="help-title"><button class="dialog-close quiet-button" id="close-help" aria-label="Close instructions">×</button><span class="eyebrow">A QUICK CRUMB OF WISDOM</span><h2 id="help-title">Meet your match.</h2><p>Choose a biscuit name, then match it to a picture. You can also start with a picture.</p><p>A correct pair turns green and earns one point. Keep getting them right to build your streak. A wrong pair resets the streak, but you keep your points.</p><p>Match the whole tin to open a new one. Your score and streak carry on. Your best streak is saved on this device.</p><button class="primary" id="got-it">Got it</button></dialog>
+  <noscript><p class="no-js">Please enable JavaScript to play Mad Biscuit.</p></noscript>
+</body>
+</html>

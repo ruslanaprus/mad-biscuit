@@ -1,0 +1,62 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Remove answer-revealing lettering for the matching game; preserve the original library.",
+  "prompt": "Use case: precise-object-edit. Edit the provided biscuit photograph for a picture-to-name matching game. Remove ALL embossed or printed letters, words, names, numbers and logos from the biscuit surface. Fill only those lettering areas with natural continuous baked biscuit texture matching their surroundings. Leave no readable text, fragments of letters, blank label patches or blur. Preserve the biscuit's exact silhouette, all non-letter decorative borders and motifs (especially cows and landscape if present), docking holes, cream filling, colour, baked texture, size, position, camera angle, white background and soft shadow. The result should look like exactly the same biscuit photographed without any lettering. Do not add other objects or text.",
+  "images": [
+    {
+      "name": "Custard cream",
+      "id": "b001",
+      "success": true
+    },
+    {
+      "name": "Bourbon",
+      "id": "b011",
+      "success": true
+    },
+    {
+      "name": "Rich tea",
+      "id": "b009",
+      "success": true
+    },
+    {
+      "name": "Digestive",
+      "id": "b012",
+      "success": true
+    },
+    {
+      "name": "Abernethy",
+      "id": "b047",
+      "success": true
+    },
+    {
+      "name": "Nice",
+      "id": "b014",
+      "success": true
+    },
+    {
+      "name": "Marie",
+      "id": "b016",
+      "success": true
+    },
+    {
+      "name": "Morning coffee",
+      "id": "b082",
+      "success": true
+    },
+    {
+      "name": "Arrowroot",
+      "id": "b083",
+      "success": true
+    },
+    {
+      "name": "Hovis biscuit",
+      "id": "b087",
+      "success": true
+    },
+    {
+      "name": "Malted milk",
+      "id": "b007",
+      "success": true
+    }
+  ]
+}
